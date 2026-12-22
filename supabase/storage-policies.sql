@@ -1,0 +1,13 @@
+-- Create a PRIVATE bucket named school-documents in Supabase Storage.
+-- Storage object path convention:
+--   <school_uuid>/originals/<document_uuid>/<filename>
+--   <school_uuid>/working/<user_uuid>/<working_document_uuid>/<filename>
+--
+-- Configure storage.objects policies only after creating the bucket.
+-- The browser must never receive a service-role key.
+--
+-- Original downloads: authenticated active school members with a valid folder_unlocks
+-- row for the matching folder. Working files: owner or that school's active admin.
+-- Because folder-to-object mapping is easiest to secure with a metadata table, use
+-- signed URLs generated only after a server-side permission check. Do not make this
+-- bucket public.
